@@ -1,0 +1,43 @@
+body {
+  font-family: sans-serif;
+  background: #f2f4f7;
+  padding: 40px;
+}
+
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product-card {
+  width: 240px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.picture {
+  font-size: 80px;
+  text-align: center;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.category {
+  font-size: 15px;
+  font-weight: lighter;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: white;
+  background: #1a1ef5;
+  border: none;
+  border-radius: 8px;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Sports Shop</title>
+
+  <!-- CSS: how things look -->
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f2f4f7;
+      padding: 40px;
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .product-card {
+      width: 240px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .picture {
+      font-size: 80px;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .category {
+      font-size: 15px;
+      font-weight: lighter;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      color: white;
+      background: #1a1ef5;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<!-- HTML: what is on the page -->
+
+<body>
+  <h1>My Sports Shop</h1>
+  <p>🛒 Cart: <span id="cart-count">0</span></p>
+  <div class="product-list"></div>
+  <script>
+    const products = [
+      { name: "Tennis racket", price: 45, picture: "🎾", category: "Tennis" },
+      { name: "Gymnastics ball", price: 10, picture: "🟣", category: "Gymnastics" },
+      { name: "Basketball", price: 56, picture: "🏀", category: "Basketball" },
+      { name: "Dance shoes", price: 100, picture: "🩰", category: "Dance" },
+      { name: "Swimwear", price: 70, picture: "🩰", category: "Swimming" },
+    ];
+
+    const productList = document.querySelector(".product-list");
+
+    products.forEach((product) => {
+      productList.innerHTML += `
+      <div class="product-card">
+        <div class="picture">${product.picture}</div>
+        <h2>${product.name}</h2>
+        <p class="price">€${product.price}</p>
+        <p class="category">${product.category}</p>
+        <button>Buy now</button>
+      </div>
+    `;
+    });
+
+    let count = 0;
+
+    const cartCount = document.querySelector("#cart-count");
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        count = count + 1;
+        cartCount.textContent = count;
+        button.textContent = "Added!";
+      });
+    });
+  </script>
+
+</body>
+
+</html>
